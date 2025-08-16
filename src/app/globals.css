@@ -5,13 +5,6 @@
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -22,5 +15,265 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Baskervville", serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.main {
+  overflow: hidden;
+  height: 100vh;
+}
+
+.header {
+  justify-content: center;
+  display: flex;
+  font-size: 3rem;
+  padding-bottom: 4rem;
+  padding-top: 4rem;
+}
+
+.app-header {
+  padding-bottom: 0.5rem;
+  font-size: 3rem;
+}
+
+.header-one {
+  justify-content: center;
+  display: flex;
+  font-size: 2rem;
+  border-bottom: 1px solid lightgray;
+  width: 100%;
+  align-items: center;
+}
+
+.header-content {
+  display: flex;
+}
+
+.header-right-content {
+  width: 50%;
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 2rem;
+  height: 100%;
+}
+
+.header-left-content {
+  display: flex;
+  width: 50%;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: 2rem;
+  border-right: 1px solid lightgray;
+  height: 100%;
+}
+
+.content {
+  border-width: 0;
+  border-color: rgba(0, 0, 0, 0);
+  flex-direction: row;
+  flex-grow: 1;
+  justify-content: space-around;
+  align-items: flex-start;
+  min-height: 100%;
+  display: flex;
+  position: relative;
+  height: 100vh;
+}
+
+.left-content {
+  width: 50%;
+  display: flex;
+  border-right: 1px solid lightgray;
+  justify-content: flex-start;
+  overflow-y: auto;
+  height: 100%;
+  flex-direction: column;
+  scrollbar-width: none;
+  padding-left: 4rem;
+  padding-right: 4rem;
+  padding-bottom: 4rem;
+}
+
+.right-content {
+  width: 50%;
+  justify-content: flex-start;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  overflow-y: auto;
+  padding-left: 4rem;
+  padding-right: 4rem;
+  padding-bottom: 4rem;
+  padding-top: 4rem;
+  height: 100%;
+  scrollbar-width: none;
+}
+
+.first-company {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4rem;
+  align-items: center;
+  width: 100%;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid lightgray;
+}
+
+.company-image {
+  margin-top: 2rem;
+  width: 50%;
+  height: auto;
+}
+
+.company-info {
+  display: flex;
+  justify-content: center;
+}
+
+.about-info {
+  font-size: 20px;
+  padding: 4rem;
+  justify-content: center;
+  border-bottom: 1px solid lightgray;
+  width: 100%;
+  display: flex;
+}
+
+.developers {
+  justify-content: center;
+  display: flex;
+  margin-bottom: 4rem;
+  text-align: center;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.profile-photo {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 50%;
+  padding: 2rem;
+}
+
+.mari {
+
+  font-size: 2rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+.liz {
+  font-size: 2rem;
+}
+
+.blob-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+  /* Place behind content */
+}
+
+.blob {
+  position: absolute;
+  filter: blur(25px);
+  opacity: 0.6;
+  background: linear-gradient(45deg, #ff6b6b, #ffe66b);
+}
+
+
+/* Example specific blob styling */
+.blob-1 {
+  width: 300px;
+  height: 300px;
+  /* border-radius: 60% 43% 30% 70% / 100% 95% 85% 92% 74%; */
+  top: 10%;
+  animation: floatBob 18s infinite alternate ease-in-out;
+  border-radius: 40% 60% 60% 40% / 70% 30% 70% 30%;
+}
+
+.blob-2 {
+  width: 500px;
+  border-radius: 70% 30% 60% 40% / 50% 70% 30% 90%;
+  right: 1%;
+  animation: floatBobOpposite 10s infinite alternate ease-in-out;
+  bottom: 10%;
+  height: 500px;
+}
+
+.blob-3 {
+  width: 400px;
+  border-radius: 70% 30% 60% 40% / 50% 70% 30% 90%;
+  bottom: 10%;
+  height: 200px;
+  left: 25%;
+  animation: floatBobOpposite 20s infinite alternate ease-in-out;
+}
+
+@keyframes floatBob {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    border-radius: 60% 40% 90% 70% / 50% 85% 92% 74%;
+  }
+
+  50% {
+    border-radius: 20% 71% 47% 70% / 81% 95% 22% 54%;
+    transform: translate(80px, 60px) rotate(35deg) scale(1.1);
+  }
+
+  100% {
+    border-radius: 100% 75% 92% 74% / 67% 99% 30% 70%;
+    transform: translate(-20px, 100px) rotate(-10deg) scale(1);
+  }
+}
+
+@keyframes floatBobOpposite {
+  0% {
+    transform: translate(-10px, 15px) rotate(-10deg) scale(1);
+    border-radius: 60% 40% 30% 50% / 10% 45% 52% 54%;
+  }
+
+  50% {
+    border-radius: 20% 71% 47% 30% / 61% 15% 22% 54%;
+    transform: translate(100px, -30px) rotate(15deg) scale(1.1);
+  }
+
+  100% {
+    border-radius: 50% 55% 52% 54% / 57% 50% 30% 50%;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+
+.slide-out-panel {
+  position: fixed;
+  /* or absolute, depending on layout */
+  top: 0;
+  /* Initially off-screen to the right */
+  width: 50%;
+  right: 300px;
+  /* Initially off-screen to the right */
+  height: 100%;
+  transition: left 1s ease-in-out;
+  background-color: white;
+  z-index: 1000;
+  /* Smooth transition for 'right' property */
+  /* Ensure it's above other content */
+}
+
+.slide-out-panel.open {
+  right: 10;
+  /* Slide into view */
 }

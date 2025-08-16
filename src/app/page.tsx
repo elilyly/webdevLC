@@ -1,103 +1,105 @@
+'use client';
 import Image from "next/image";
+import "./globals.css";
+import React from "react";
+import Link from 'next/link';
+
+
+import { useState } from 'react';
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+
+
+
+  const [visible, setVisible] = useState(false);
+
+  const handleClick = () => {
+    setVisible(!visible);
+    console.log("click")
+  };
+
+
+  return (
+    <div className="main">
+
+
+      <div className="blob-container">
+        <div className="blob blob"></div>
+        <div className="blob blob-1"></div>
+        <div className="blob blob-2"></div>
+        <div className="pearl"></div>
+      </div>
+      <div className="header-content">
+        <div className="header-left-content">
+          {/* <div className="blob"></div> */}
+          <h1 className="header-one">Companies and Apps</h1></div>
+        <div className="header-right-content">
+          <h1 className="header-one">Lucky Cat Development</h1>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
+      <div className="content">
+        <div className="left-content">
+
+          <div className="first-company">
+
+            <img className="company-image" src="https://www.guildhall.org/wp-content/uploads/2018/04/Corcoran_Colorbar_Black-1.png" />
+
+            {/* <div className="company-info">
+              <ul>
+                <li>• Worked on a number of internal applications with technologies such as React, Angular 2,
+                  and Webpack using agile practices and test driven development</li>
+                <li>• Created, with the Senior Product Designer, prototypes and conducted user
+                  research studies</li>
+                <li> • Collaborated across a diversity of technical teams to gather information used
+                  to build products</li>
+              </ul></div> */}
+          </div>
+          <div className="first-company">
+
+            <div className="app-header">National Park App</div>
+            <img className="company-image" src="https://freedomdestinations.co.uk/wp-content/uploads/Yellowstone_NationalParkSign.jpg" />
+          </div>
+          <div className="first-company">
+            <img className="company-image" src="https://le-cdn.hibuwebsites.com/ed92eea875fe41849ff4a84ffeda63e6/dms3rep/multi/opt/logoimage00-270w.png" />
+          </div>
+
+
+
+
+
+        </div>
+
+
+        <div className="right-content">
+          {visible && (
+            <div className="slide-out-panel">
+              <div>Mari's info</div>
+            </div>
+          )}
+          <img src="https://media.licdn.com/dms/image/v2/C4D0BAQE7FCViFrmSpQ/company-logo_200_200/company-logo_200_200/0/1631363318036/luckycat_development_logo?e=1758153600&v=beta&t=fks0HX_LPY0Xft7GZK8nP40MuHIrqXgpFKhlPZHNxvI" />
+          <div className="about-info">
+            Provide front end web development services to private clients.<br></br>
+            Create and maintain web and mobile applications.<br></br>
+            UX/UI consulting.
+          </div>
+
+          <div className="header">
+            Developers
+          </div>
+          <div className="developers">
+            <div className="mari">
+              {/* <img className="profile-photo" src="https://avatars.githubusercontent.com/u/52173595?v=4" /> */}
+              <button onClick={handleClick}>dev 1</button>
+
+            </div>
+            <div className="liz">
+              {/* <img className="profile-photo" src="https://media.licdn.com/dms/image/v2/D4D03AQHoQkQ2cAFv1Q/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1675177377760?e=1758153600&v=beta&t=Kdv_XjUR64muRBmiytZxrMwuW6LhCr0BrM6EICXiGtU" /> */}
+              dev 2
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
